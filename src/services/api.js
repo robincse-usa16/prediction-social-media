@@ -1,7 +1,8 @@
-import React from "react";
+import axios from "axios";
 
-function api() {
-  return <div>api</div>;
-}
+const API_BASE_URL = "http://localhost:5174";
 
-export default api;
+export const uploadVideo = async (data) =>
+  axios.post(`${API_BASE_URL}/predict`, data);
+export const fetchHistory = async (userId) =>
+  axios.get(`${API_BASE_URL}/history/${userId}`);

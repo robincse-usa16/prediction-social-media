@@ -1,7 +1,6 @@
-import React from "react";
-
-function validation() {
-  return <div>validation</div>;
-}
-
-export default validation;
+export const isValidFile = (file, type = "video") => {
+  if (!file) return false;
+  if (type === "video") return file.type.startsWith("video/");
+  if (type === "image") return file.type.startsWith("image/");
+  return false;
+};

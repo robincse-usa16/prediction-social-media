@@ -1,7 +1,12 @@
-import React from "react";
+import React, { createContext, useState } from "react";
 
-function UserContext() {
-  return <div>UserContext</div>;
-}
+export const UserContext = createContext();
 
-export default UserContext;
+export const UserProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  return (
+    <UserContext.Provider value={{ user, setUser }}>
+      {children}
+    </UserContext.Provider>
+  );
+};

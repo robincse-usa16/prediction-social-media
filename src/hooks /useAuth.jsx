@@ -1,7 +1,20 @@
-import React from "react";
+import { useState } from "react";
 
-function useAuth() {
-  return <div>useAuth</div>;
-}
+/**
+ * useAuth - Custom hook to handle user authentication state
+ */
+export const useAuth = () => {
+  const [user, setUser] = useState(null);
 
-export default useAuth;
+  const login = (credentials) => {
+    // Add login logic here (API call)
+    // Example: setUser({id:1, name:"Moazzam"});
+    console.log("Login credentials:", credentials);
+  };
+
+  const logout = () => {
+    setUser(null);
+  };
+
+  return { user, login, logout };
+};

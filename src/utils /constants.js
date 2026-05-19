@@ -1,7 +1,2 @@
-import React from "react";
-
-function constants() {
-  return <div>constants</div>;
-}
-
-export default constants;
+export const PLATFORMS = ["tiktok", "instagram", "youtube", "facebook"];
+export const API_URL = "http://localhost:5174";

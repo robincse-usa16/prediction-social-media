@@ -1,7 +1,16 @@
-import React from "react";
+import { useState } from "react";
 
-function s() {
-  return <div>s</div>;
-}
+/**
+ * useUpload - Custom hook to handle file upload state
+ */
+export const useUpload = () => {
+  const [file, setFile] = useState(null);
 
-export default s;
+  const handleFileChange = (event) => {
+    if (event.target.files && event.target.files[0]) {
+      setFile(event.target.files[0]);
+    }
+  };
+
+  return { file, handleFileChange };
+};
